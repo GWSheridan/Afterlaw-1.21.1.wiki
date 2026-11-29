@@ -30,9 +30,19 @@ A powered amethyst platform also halves ordinary gravity in the clear eight-bloc
 
 The server applies the player and mob gravity changes through Minecraft's gravity attribute. Flying, gliding, riding and swimming take priority over the field. Item motion uses the column at its current position. A Plumb Gauge test weight takes a snapshot at release.
 
+## Time fields
+
+Place a furnace, blast furnace, smoker or brewing stand directly above a waxed cut copper block. Put a redstone block against one of the copper block's four horizontal faces to run the machine twice as fast. Use a lapis block in the same position to run it at half speed. Matching emitters do not stack. When both kinds are present, the machine runs at its usual rate.
+
+For a comparison, load matching recipes and fuel into an ordinary furnace and a furnace above each type of field. Watch the progress arrows, then swap or remove an emitter during cooking. The rate changes while the recipe and fuel keep their current progress.
+
+A redstone field gives its machine two updates per server tick, and a lapis field gives it one update every other tick. The field affects only the supported machine directly above the plate. The world clock and server tick rate stay the same.
+
+Data packs can customise the materials through the block tags `afterlaw:time_plates`, `afterlaw:time_accelerators` and `afterlaw:time_retarders`.
+
 ## Developer API
 
-The initial API provides registries for disciplines and declarative probe rules. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.2.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY` and `AfterlawApi.TIME`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.3.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
