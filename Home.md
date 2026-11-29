@@ -2,11 +2,11 @@
 
 *The world has rules. Teach it new ones.*
 
-AFTERLAW is a Minecraft Java Edition 1.21.1 expansion by GWSheridan. The first development milestone introduces a gravity experiment and the first Observer advancement.
+AFTERLAW is a Minecraft Java Edition 1.21.1 expansion by GWSheridan. The Plumb Gauge measures gravity and lets you run a powered field experiment.
 
 ## Installation
 
-Use Minecraft 1.21.1 with Java 21. Install the matching AFTERLAW JAR on the client and server. The development builds use NeoForge 21.1.268, Forge 52.1.21, or Fabric Loader 0.20.1 with Fabric API 0.116.18+1.21.1. The [repository README](https://github.com/GWSheridan/Afterlaw-1.21.1#development-builds) shows how to build those JARs from source.
+Use Minecraft 1.21.1 with Java 21. Install the same AFTERLAW version on the client and server. The development builds use NeoForge 21.1.268, Forge 52.1.21, or Fabric Loader 0.20.1 with Fabric API 0.116.18+1.21.1. The repository explains how to build the JARs from source. [Development builds](https://github.com/GWSheridan/Afterlaw-1.21.1#development-builds)
 
 ## Your first survey
 
@@ -14,11 +14,19 @@ Collect an amethyst shard to reveal the Plumb Gauge recipe. It also takes two co
 
 Face an open ledge with a dry landing and use the gauge. It releases a test weight ahead of you. Record one drop of 4 to under 8 blocks and another of 8 blocks or more. The default maximum range is 24 blocks. Your readings appear in the action bar above the hotbar. Use `/afterlaw survey` to check your saved readings. Completing both readings earns **The Observer** and shows an advancement toast.
 
-Dedicated servers store each player's two readings in the world save. Operators can run `/afterlaw settings` to view the current limits, or adjust them with `/afterlaw settings range <blocks>` and `/afterlaw settings probes <count>`.
+## Gravity field experiment
+
+Stand on a block of amethyst beside an open ledge. Put a redstone block against a face of the amethyst and leave the drop path clear. The Plumb Gauge takes a longer time reading from that platform because the field slows its test weight. Place an iron block directly beneath the amethyst and repeat from the same height to measure the grounded platform.
+
+The gauge takes a snapshot of the platform when the weight is released. Readings go to the action bar. Use `/afterlaw survey field` to review your field samples. Complete The Observer and measure a field drop of at least four blocks to earn **Field Calibration**.
+
+The server keeps each player's baseline and field readings separately in the world save. Operators can run `/afterlaw settings` to view the current limits or adjust them with `/afterlaw settings range <blocks>` and `/afterlaw settings probes <count>`.
+
+Data packs can customise the platform, emitter and grounding materials using the block tags `afterlaw:gravity_couplers`, `afterlaw:gravity_power_sources` and `afterlaw:gravity_shields`. Each new test weight uses the currently loaded tags.
 
 ## Developer API
 
-The initial API provides a registry for discipline metadata. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.1.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The initial API provides registries for disciplines and declarative probe rules. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.2.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
@@ -26,10 +34,19 @@ Register from your mod's common initialization on both physical sides before ope
 import io.github.gwsheridan.afterlaw.api.AfterlawApi;
 import io.github.gwsheridan.afterlaw.api.Discipline;
 import io.github.gwsheridan.afterlaw.api.Identifier;
+import io.github.gwsheridan.afterlaw.api.ProbeCondition;
+import io.github.gwsheridan.afterlaw.api.ProbeLaw;
+
+import java.util.Set;
 
 // From your mod's common initialization:
+var discipline = Identifier.parse("example:tides");
 AfterlawApi.registerDiscipline(new Discipline(
-    Identifier.parse("example:tides"), "discipline.example.tides", 0x247AB0));
+    discipline, "discipline.example.tides", 0x247AB0));
+AfterlawApi.registerProbeLaw(new ProbeLaw(
+    Identifier.parse("example:tide_weight"), discipline,
+    Set.of(ProbeCondition.COUPLED, ProbeCondition.POWERED),
+    Set.of(ProbeCondition.GROUNDED), 5));
 ```
 
-Add your translation key to your mod's language file. This version of the API exposes the registered name and accent color. The Gravity survey is built into AFTERLAW.
+Add your translation key to your mod's language file. The engine accepts up to 32 probe rules, including the built-in amethyst rule. Each rule requires a coupled platform and may require or exclude additional conditions. A rule shifts gravity by 1 to 40 thousandths of a block per tick squared in either direction. Matching shifts are added together and applied to the base of 40. The final result is capped within 20 to 80 and affects only the Plumb Gauge's test weight.
