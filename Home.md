@@ -51,9 +51,23 @@ The cauldron keeps its fill level when its contents change. A heater and a coole
 
 Data packs can customise the materials through `afterlaw:thermal_heater_bases`, `afterlaw:thermal_cooler_bases` and `afterlaw:thermal_conductors`.
 
+## Matter press
+
+Place a dropper facing straight down on top of a smithing table. Put the ingredients in the dropper and send it a redstone pulse with a button, lever or circuit. Open the dropper to collect the result from its inventory.
+
+| Inputs | Result |
+| --- | --- |
+| 1 sand and 4 clay balls | 1 terracotta |
+| 9 cobblestone | 1 compressed cobblestone |
+| 1 stone bricks block and 1 iron ingot | 1 reinforced stone bricks block |
+
+Each pulse runs one recipe. Ingredients can span slots, and the press chooses the first complete recipe in table order. A press with no matching recipe or no room for the result keeps its inventory and gives the dropper's usual failed click. The recipes use ordinary ingredient stacks and leave renamed or otherwise modified stacks alone.
+
+Unpack compressed cobblestone in any crafting grid to get nine cobblestone. Both added blocks drop themselves when mined with a pickaxe. Reinforced stone bricks have 3.5 hardness and 24 blast resistance, compared with 1.5 hardness and 6 blast resistance for ordinary stone bricks. Data packs can customise the press bed through `afterlaw:matter_press_beds`.
+
 ## Developer API
 
-The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME` and `AfterlawApi.THERMODYNAMICS`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.4.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS` and `AfterlawApi.MATTER`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.5.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
