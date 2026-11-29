@@ -24,6 +24,12 @@ The server keeps each player's baseline and field readings separately in the wor
 
 Data packs can customise the platform, emitter and grounding materials using the block tags `afterlaw:gravity_couplers`, `afterlaw:gravity_power_sources` and `afterlaw:gravity_shields`. Each new test weight uses the currently loaded tags.
 
+## Gravity columns
+
+A powered amethyst platform also halves ordinary gravity in the clear eight-block column directly above it. Stand over its centre and jump, or drop an item into the column and compare its fall with an item outside it. The field applies to players, living mobs that use regular gravity, and dropped items. It ends at the first obstruction, when the emitter is removed, or when an iron block is placed directly beneath the amethyst.
+
+The server applies the player and mob gravity changes through Minecraft's gravity attribute. Flying, gliding, riding and swimming take priority over the field. Item motion uses the column at its current position. A Plumb Gauge test weight takes a snapshot at release.
+
 ## Developer API
 
 The initial API provides registries for disciplines and declarative probe rules. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.2.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
@@ -49,4 +55,4 @@ AfterlawApi.registerProbeLaw(new ProbeLaw(
     Set.of(ProbeCondition.GROUNDED), 5));
 ```
 
-Add your translation key to your mod's language file. The engine accepts up to 32 probe rules, including the built-in amethyst rule. Each rule requires a coupled platform and may require or exclude additional conditions. A rule shifts gravity by 1 to 40 thousandths of a block per tick squared in either direction. Matching shifts are added together and applied to the base of 40. The final result is capped within 20 to 80 and affects only the Plumb Gauge's test weight.
+Add your translation key to your mod's language file. The engine accepts up to 32 probe rules, including the built-in amethyst rule. Each rule requires a coupled platform and may require or exclude additional conditions. A rule shifts test-weight gravity by 1 to 40 thousandths of a block per tick squared in either direction. Matching shifts are added together and applied to the base of 40. The final result is capped within 20 to 80. The built-in amethyst rule controls the gravity column.
