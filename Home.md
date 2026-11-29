@@ -40,9 +40,20 @@ A redstone field gives its machine two updates per server tick, and a lapis fiel
 
 Data packs can customise the materials through the block tags `afterlaw:time_plates`, `afterlaw:time_accelerators` and `afterlaw:time_retarders`.
 
+## Thermodynamics
+
+- For a heater, place a lit campfire on a magma block. It thaws a connected powder snow cauldron into water.
+- For a cooler, place an extinguished, dry campfire on packed ice. It turns a connected water cauldron into powder snow. Use a shovel to put out a campfire without waterlogging it.
+
+Either a regular or a soul campfire works. Put the cauldron directly beside the campfire at the same height, or connect them with up to four solid copper or cut copper blocks in a straight horizontal line. Both waxed and oxidised variants work. Gaps, bends and other materials interrupt transfer.
+
+The cauldron keeps its fill level when its contents change. A heater and a cooler feeding the same cauldron cancel out. Each active campfire checks its surroundings once every 20 game ticks and uses already loaded chunks.
+
+Data packs can customise the materials through `afterlaw:thermal_heater_bases`, `afterlaw:thermal_cooler_bases` and `afterlaw:thermal_conductors`.
+
 ## Developer API
 
-The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY` and `AfterlawApi.TIME`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.3.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME` and `AfterlawApi.THERMODYNAMICS`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.4.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
