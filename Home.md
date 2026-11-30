@@ -77,9 +77,19 @@ Craft an Energy Cell with four copper ingots in the corners, four redstone dust 
 
 For example, place both cells facing east with one copper block between them. A daylight detector on the western cell supplies charge to the eastern cell. Data packs can customise the connection materials through `afterlaw:energy_conductors`.
 
+## Life fields
+
+Put a beehive or bee nest directly on a moss block and let bees bring in honey. Each hive checks for a target once every 40 game ticks. It spends one honey level for one successful effect, in this order.
+
+1. **Thaw.** Remove up to 40 ticks of freezing from a chilled animal within three blocks of the hive's centre.
+2. **Heal.** Restore half a heart to an injured animal within the same range.
+3. **Grow.** Advance wheat, carrots, potatoes or beetroot by one stage. Use one of the four tiles beside the hive at its height, with moist farmland and light level 9 or higher.
+
+The hive keeps its honey until a target needs help. Livestock include cows, sheep, pigs, chickens, rabbits, goats, horses, donkeys, mules and llamas. Data packs can customise the setup using `afterlaw:life_beds`, `afterlaw:life_crops` and `afterlaw:life_animals`.
+
 ## Developer API
 
-The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER` and `AfterlawApi.ENERGY`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.6.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY` and `AfterlawApi.LIFE`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.7.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
