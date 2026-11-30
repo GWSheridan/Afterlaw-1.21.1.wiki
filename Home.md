@@ -87,9 +87,19 @@ Put a beehive or bee nest directly on a moss block and let bees bring in honey. 
 
 The hive keeps its honey until a target needs help. Livestock include cows, sheep, pigs, chickens, rabbits, goats, horses, donkeys, mules and llamas. Data packs can customise the setup using `afterlaw:life_beds`, `afterlaw:life_crops` and `afterlaw:life_animals`.
 
+## Space links
+
+1. Put two lodestones on crying obsidian within 32 blocks of each other in the same dimension. Leave two air blocks above the destination.
+2. Right-click the destination lodestone with a compass to bind it.
+3. Return to the other lodestone. Hold the bound compass in your main hand and an ender pearl in your off hand. Sneak and right-click the departure lodestone.
+
+A successful link places you on top of the destination and spends one pearl in survival. Ender pearls recover for 40 game ticks after a trip. The bound compass stays available for the same route. Bind a second compass to the other lodestone for the return trip.
+
+Travel on foot and keep the landing clear of other living entities, solid blocks and fluids. Both anchors must be loaded and the landing must be inside the world border. A failed link keeps the pearl and shows the reason in the action bar. Data packs can change the support blocks through `afterlaw:space_bases`.
+
 ## Developer API
 
-The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY` and `AfterlawApi.LIFE`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.7.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE` and `AfterlawApi.SPACE`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.8.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
