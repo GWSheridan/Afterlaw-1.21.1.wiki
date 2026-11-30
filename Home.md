@@ -65,9 +65,21 @@ Each pulse runs one recipe. Ingredients can span slots, and the press chooses th
 
 Unpack compressed cobblestone in any crafting grid to get nine cobblestone. Both added blocks drop themselves when mined with a pickaxe. Reinforced stone bricks have 3.5 hardness and 24 blast resistance, compared with 1.5 hardness and 6 blast resistance for ordinary stone bricks. Data packs can customise the press bed through `afterlaw:matter_press_beds`.
 
+## Local energy
+
+Craft an Energy Cell with four copper ingots in the corners, four redstone dust along the edges, and one amethyst shard in the centre. Collecting amethyst unlocks the recipe. The gold face points in the direction you face when placing the cell.
+
+**Generate charge.** Sneak and put a normal daylight detector directly on top of a cell under open sky. The cell gains one charge for each point of the detector's signal strength every 20 game ticks. Removing the detector or covering the sky above it stops generation.
+
+**Store charge.** Each cell holds 256 charge in the world save. Right-click any side to see the current charge in the action bar. A comparator reads the cell at strength 0 when empty, 15 when full and 1–14 in between. A pickaxe drops an empty cell.
+
+**Transmit charge.** Point the output toward another cell facing the same direction. Connect them on the same level directly or with up to four waxed copper blocks or waxed cut copper blocks. The sender moves up to eight charge per pulse, limited by the space in the receiver. Cells can relay fresh charge on the following pulse. Unloaded chunks and breaks in the copper line interrupt transfer.
+
+For example, place both cells facing east with one copper block between them. A daylight detector on the western cell supplies charge to the eastern cell. Data packs can customise the connection materials through `afterlaw:energy_conductors`.
+
 ## Developer API
 
-The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS` and `AfterlawApi.MATTER`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.5.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER` and `AfterlawApi.ENERGY`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.6.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
