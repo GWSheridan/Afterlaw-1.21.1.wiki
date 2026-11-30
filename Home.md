@@ -97,9 +97,22 @@ A successful link places you on top of the destination and spends one pearl in s
 
 Travel on foot and keep the landing clear of other living entities, solid blocks and fluids. Both anchors must be loaded and the landing must be inside the world border. A failed link keeps the pearl and shows the reason in the action bar. Data packs can change the support blocks through `afterlaw:space_bases`.
 
+## Gravel assay
+
+Place a dropper facing down on a calcite block. Load ordinary gravel and redstone dust, and send a redstone pulse. Each successful pulse spends one gravel and one redstone dust, then places one flint or sand in the dropper's inventory.
+
+| Calcite setup | Flint | Sand |
+| --- | --- | --- |
+| Calcite alone | 25% | 75% |
+| Amethyst against a horizontal side of the calcite | 50% | 50% |
+
+Additional amethyst blocks give the same 50% chance. The press checks that either possible result fits once the inputs are removed. An incomplete or blocked operation keeps the inventory and gives the usual failed dropper click. Valid pulses use the world save's random sequence.
+
+Data packs can change the beds and amplifiers through `afterlaw:probability_beds` and `afterlaw:probability_amplifiers`. If a block is in both press bed tags, it acts as a Matter press bed.
+
 ## Developer API
 
-The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE` and `AfterlawApi.SPACE`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.8.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE`, `AfterlawApi.SPACE` and `AfterlawApi.PROBABILITY`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.9.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
