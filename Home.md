@@ -133,9 +133,23 @@ Combine a daylight detector, tinted glass and a copper ingot in a crafting grid.
 
 Right-click the Photometer with an empty hand to change modes. It remembers its mode when the world is saved. The detector responds when a nearby lamp switches on or off, and a tinted-glass partition can block its light path. Keep a light-blocking partition between a lamp and the sensor it is wired to if you want the sensor to respond only to other light sources. Mine the block with a pickaxe to recover it.
 
+## Copper treatment station
+
+Place a dropper facing horizontally on polished deepslate. Put a copper block directly in front of its opening. Load one kind of ordinary reagent into any dropper slot and send a rising redstone pulse.
+
+| Reagent | Effect |
+| --- | --- |
+| Rotten flesh | Advance oxidation by one stage |
+| Amethyst shard | Reverse oxidation by one stage |
+| Honeycomb | Wax the current stage to preserve it |
+
+A successful pulse spends one reagent and treats one copper block in place. Stairs keep their shape and waterlogging, doors update both halves, and a lit copper bulb stays lit. The station keeps its inventory when the target is waxed or unsuitable, when the treatment is already at its limit, or when different reagents are loaded together. You can scrape off wax with an axe before running another treatment.
+
+Data packs can change the supporting blocks with `afterlaw:entropy_beds`. Sideways droppers on other blocks and vertical droppers keep their usual behavior.
+
 ## Developer API
 
-The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE`, `AfterlawApi.SPACE`, `AfterlawApi.PROBABILITY`, `AfterlawApi.RESONANCE` and `AfterlawApi.LIGHT`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.11.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE`, `AfterlawApi.SPACE`, `AfterlawApi.PROBABILITY`, `AfterlawApi.RESONANCE`, `AfterlawApi.LIGHT` and `AfterlawApi.ENTROPY`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.12.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
