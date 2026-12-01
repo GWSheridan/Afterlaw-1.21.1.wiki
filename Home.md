@@ -157,6 +157,21 @@ A station passes the trigger onward only after it completes its own recipe. An e
 
 The link carries the trigger. Use ordinary item transport when you want to move ingredients or results. Each check uses loaded chunks and finishes in the starting pulse's game tick. Data packs can set which blocks serve as connectors using `afterlaw:causality_connectors`. All four waxed copper grates work by default.
 
+## Foundation Atlas
+
+Run `/afterlaw atlas` to open your Gravity research journal. The discovery list shows what is complete, available or locked. Select an entry to see its prerequisite and equipment. The table keeps the baseline and field times in separate columns, and hovering over a drop band shows its distance range.
+
+| Discovery | Required measurements |
+| --- | --- |
+| Field Notes | One baseline drop of at least four blocks |
+| The Observer | Both baseline drop bands |
+| Field Calibration | Both baseline bands and either field band |
+| The Researcher | Both baseline bands and both field bands |
+
+Compare drops from the same ledges with and without the active amethyst field. The short band runs from four blocks to under eight blocks. The long band starts at eight blocks and ends at the world's survey range. Search filters the discovery list, and Refresh reads the latest records from the server.
+
+The journal belongs to your player in that world. Death and dimension changes preserve it. Opening the Atlas or checking a survey can award The Researcher from measurements recorded in an older build. The advancement appears in the AFTERLAW tab and uses a toast.
+
 ## Developer API
 
 The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE`, `AfterlawApi.SPACE`, `AfterlawApi.PROBABILITY`, `AfterlawApi.RESONANCE`, `AfterlawApi.LIGHT`, `AfterlawApi.ENTROPY` and `AfterlawApi.CAUSALITY`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.13.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
