@@ -110,9 +110,21 @@ Additional amethyst blocks give the same 50% chance. The press checks that eithe
 
 Data packs can change the beds and amplifiers through `afterlaw:probability_beds` and `afterlaw:probability_amplifiers`. If a block is in both press bed tags, it acts as a Matter press bed.
 
+## Resonance links
+
+1. Put a note block directly on an amethyst block. Keep the top clear for ordinary instruments.
+2. Put a calibrated sculk sensor directly on a quartz block within 16 blocks of the note block. Take redstone output from one of the sensor's output faces.
+3. Play the note with a rising redstone pulse or by punching the note block. Right-clicking tunes the pitch and plays the new note.
+
+Pitch counts from zero on a newly placed note block. Pitches 0 through 14 send channels 1 through 15. Pitches 15 through 24 repeat channels 1 through 10. Power the sensor's marked input face with a matching signal strength to choose a channel. An unpowered input accepts all 15 channels.
+
+The link travels at the normal vibration speed, and wool can block the path. The sensor uses its usual pulse, cooldown and distance-based signal strength. A comparator can read the received channel while the sensor is active. A quartz-supported receiver ignores surrounding activity and ordinary note blocks. Other sculk sensors still detect the note block play at the usual frequency.
+
+Data packs can change the supports with `afterlaw:resonance_transmitter_bases` and `afterlaw:resonance_receiver_bases`.
+
 ## Developer API
 
-The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE`, `AfterlawApi.SPACE` and `AfterlawApi.PROBABILITY`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.9.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE`, `AfterlawApi.SPACE`, `AfterlawApi.PROBABILITY` and `AfterlawApi.RESONANCE`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.10.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
