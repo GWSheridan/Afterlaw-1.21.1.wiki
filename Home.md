@@ -147,9 +147,19 @@ A successful pulse spends one reagent and treats one copper block in place. Stai
 
 Data packs can change the supporting blocks with `afterlaw:entropy_beds`. Sideways droppers on other blocks and vertical droppers keep their usual behavior.
 
+## Causality links
+
+1. Set up two Matter presses, gravel assays or copper treatment stations at the same height with a one-block gap between their droppers. You can mix station types.
+2. Put a waxed copper grate in the gap and a copper bulb directly below the grate. A lit bulb enables the link in both directions. Use redstone to switch the bulb on or off.
+3. Load each station with its own ingredients. Send one redstone pulse to a station to start the chain.
+
+A station passes the trigger onward only after it completes its own recipe. An empty, blocked or ordinary dropper ends that branch. Other branches can continue. The chain checks at most eight droppers including the starter, and checks each dropper once even if the links form a loop or join again. Switching on a bulb prepares the link for the next pulse.
+
+The link carries the trigger. Use ordinary item transport when you want to move ingredients or results. Each check uses loaded chunks and finishes in the starting pulse's game tick. Data packs can set which blocks serve as connectors using `afterlaw:causality_connectors`. All four waxed copper grates work by default.
+
 ## Developer API
 
-The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE`, `AfterlawApi.SPACE`, `AfterlawApi.PROBABILITY`, `AfterlawApi.RESONANCE`, `AfterlawApi.LIGHT` and `AfterlawApi.ENTROPY`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.12.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE`, `AfterlawApi.SPACE`, `AfterlawApi.PROBABILITY`, `AfterlawApi.RESONANCE`, `AfterlawApi.LIGHT`, `AfterlawApi.ENTROPY` and `AfterlawApi.CAUSALITY`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.13.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
