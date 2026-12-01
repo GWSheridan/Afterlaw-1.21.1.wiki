@@ -159,7 +159,7 @@ The link carries the trigger. Use ordinary item transport when you want to move 
 
 ## Foundation Atlas
 
-Run `/afterlaw atlas` to open your Gravity research journal. The discovery list shows what is complete, available or locked. Select an entry to see its prerequisite and equipment. The table keeps the baseline and field times in separate columns, and hovering over a drop band shows its distance range.
+Run `/afterlaw atlas` to open your research journal. Pick **Gravity** or **Time**. The discovery list shows what is complete, available or locked. Select an entry to see its prerequisites and equipment. The Gravity table keeps the baseline and field times in separate columns, and hovering over a drop band shows its distance range.
 
 | Discovery | Required measurements |
 | --- | --- |
@@ -171,6 +171,17 @@ Run `/afterlaw atlas` to open your Gravity research journal. The discovery list 
 Compare drops from the same ledges with and without the active amethyst field. The short band runs from four blocks to under eight blocks. The long band starts at eight blocks and ends at the world's survey range. Search filters the discovery list, and Refresh reads the latest records from the server.
 
 The journal belongs to your player in that world. Death and dimension changes preserve it. Opening the Atlas or checking a survey can award The Researcher from measurements recorded in an older build. The advancement appears in the AFTERLAW tab and uses a toast.
+
+### Time chapter
+
+Choose **Time** in `/afterlaw atlas`. Each trial measures one iron smelt in a regular furnace and records the elapsed game ticks in your journal.
+
+1. Put one raw iron in a cold furnace. Leave its fuel and output slots empty.
+2. Look at the furnace from within five blocks and run `/afterlaw time`. Add coal after the action bar confirms the trial.
+3. Stay within eight blocks until the ingot finishes. Keep the input and Time field steady during the trial. You have one minute to complete it.
+4. Repeat at normal speed, with a redstone block beside a waxed cut copper plate for acceleration, and with lapis beside the plate for slowdown.
+
+The field discoveries require a baseline. You can record the two field trials in either order. The journal keeps the first valid reading for each rate and awards **Timekeeper** when all three are present. It measures from the first cooking update through completion, so the standard recipe takes 200, 100 and 399 game ticks at normal, accelerated and slowed rates. An interrupted trial keeps your saved readings.
 
 ## Developer API
 
