@@ -122,9 +122,20 @@ The link travels at the normal vibration speed, and wool can block the path. The
 
 Data packs can change the supports with `afterlaw:resonance_transmitter_bases` and `afterlaw:resonance_receiver_bases`.
 
+## Photometer
+
+Combine a daylight detector, tinted glass and a copper ingot in a crafting grid. The Photometer measures the block light directly above its top face once per second and sends a redstone signal between 0 and 15. It works beneath a roof and in dimensions without skylight.
+
+| Mode | Top face | Redstone output |
+| --- | --- | --- |
+| Light | Sun | Measured block light |
+| Darkness | Crescent | 15 minus the measured block light |
+
+Right-click the Photometer with an empty hand to change modes. It remembers its mode when the world is saved. The detector responds when a nearby lamp switches on or off, and a tinted-glass partition can block its light path. Keep a light-blocking partition between a lamp and the sensor it is wired to if you want the sensor to respond only to other light sources. Mine the block with a pickaxe to recover it.
+
 ## Developer API
 
-The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE`, `AfterlawApi.SPACE`, `AfterlawApi.PROBABILITY` and `AfterlawApi.RESONANCE`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.10.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
+The API provides registries for disciplines and declarative probe rules. The built-in discipline identifiers include `AfterlawApi.GRAVITY`, `AfterlawApi.TIME`, `AfterlawApi.THERMODYNAMICS`, `AfterlawApi.MATTER`, `AfterlawApi.ENERGY`, `AfterlawApi.LIFE`, `AfterlawApi.SPACE`, `AfterlawApi.PROBABILITY`, `AfterlawApi.RESONANCE` and `AfterlawApi.LIGHT`. Compile against `io.github.gwsheridan.afterlaw:afterlaw-api:0.11.0`, built locally with `./gradlew :api:publishToMavenLocal`. Let AFTERLAW supply the API classes at runtime.
 
 Register from your mod's common initialization on both physical sides before opening a world. Use your own namespace. Identifiers must be unique and registrations are closed when the server starts.
 
